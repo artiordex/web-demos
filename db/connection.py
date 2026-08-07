@@ -7,15 +7,32 @@ Aiven MySQL의 TLS 연결도 지원한다.
 import os
 import mysql.connector
 from mysql.connector import Error
+from dotenv import load_dotenv
+
+load_dotenv()
+
+
+def _get_config(key: str, default: str = "") -> str:
+    """os.environ 또는 st.secrets에서 설정값을 읽어온다."""
+    val = os.getenv(key)
+    if val:
+        return str(val)
+    try:
+        import streamlit as st
+        if hasattr(st, "secrets") and key in st.secrets:
+            return str(st.secrets[key])
+    except Exception:
+        pass
+    return default
 
 
 def get_connection() -> mysql.connector.MySQLConnection | None:
-    """환경변수를 읽어 MySQL connection을 반환한다. 실패 시 None 반환."""
-    host = os.getenv("MYSQL_HOST")
-    port_str = os.getenv("MYSQL_PORT", "3306")
-    user = os.getenv("MYSQL_USER")
-    password = os.getenv("MYSQL_PASSWORD")
-    database = os.getenv("MYSQL_DATABASE")
+    """환경변수/st.secrets를 읽어 MySQL connection을 반환한다. 실패 시 None 반환."""
+    host = _get_config("MYSQL_HOST")
+    port_str = _get_config("MYSQL_PORT", "3306")
+    user = _get_config("MYSQL_USER")
+    password = _get_config("MYSQL_PASSWORD")
+    database = _get_config("MYSQL_DATABASE")
 
     # 필수 환경변수 확인
     if not all([host, user, password, database]):
@@ -40,16 +57,16 @@ def get_connection() -> mysql.connector.MySQLConnection | None:
 
 def get_connection_status() -> dict:
     """연결 상태와 오류 메시지를 반환한다."""
-    host = os.getenv("MYSQL_HOST")
-    port_str = os.getenv("MYSQL_PORT", "3306")
-    user = os.getenv("MYSQL_USER")
-    password = os.getenv("MYSQL_PASSWORD")
-    database = os.getenv("MYSQL_DATABASE")
+    host = _get_config("MYSQL_HOST")
+    port_str = _get_config("MYSQL_PORT", "3306")
+    user = _get_config("MYSQL_USER")
+    password = _get_config("MYSQL_PASSWORD")
+    database = _get_config("MYSQL_DATABASE")
 
     if not all([host, user, password, database]):
         return {
             "success": False,
-            "message": "MySQL 환경변수가 설정되지 않았습니다. (.env 또는 Render 환경변수 확인)",
+            "message": "MySQL 환경변수(Secrets)가 설정되지 않았습니다. Streamlit App Settings -> Secrets 확인 필요",
             "host": host or "",
             "port": port_str,
             "user": user or "",
@@ -85,3 +102,4 @@ def get_connection_status() -> dict:
             "user": user,
             "database": database,
         }
+
