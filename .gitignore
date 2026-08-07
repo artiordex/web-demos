@@ -1,0 +1,20 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+*.pyc
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv/
+
+# 환경변수 (절대 커밋하지 않음)
+.env
+
+# Streamlit secrets
+.streamlit/secrets.toml
+
+# macOS
+.DS_Store
