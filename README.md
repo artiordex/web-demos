@@ -40,3 +40,5 @@ web-demos/
 ## Streamlit Cloud 경로 주의
 
 `bi-data-analyst`를 `web-demos/bi-sql-lab/`로 정리했으므로, 기존 Streamlit Cloud 배포 앱을 계속 쓸 경우 **Main file path**를 `bi-sql-lab/app.py`로 변경함
+
+[규칙](AGENTS.md) · [목표](GOAL.md) · [스킬](SKILLS.md) · [로고 원본](assets/brand/web-demos.svg)
