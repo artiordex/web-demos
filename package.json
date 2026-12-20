@@ -3,13 +3,27 @@
   "version": "1.0.0",
   "scripts": {
     "test": "node viz/northwind-insights/test.cjs",
-    "build": "tsc viz/northwind-insights/app.ts --target es2022 --strict --outDir docs/northwind-insights --module esnext"
+    "build": "tsc -p viz/northwind-insights && node viz/northwind-insights/build.mjs",
+    "data": "python3 viz/northwind-insights/aggregate.py"
   },
   "license": "UNLICENSED",
   "type": "commonjs",
   "devDependencies": {
+    "@types/d3": "7.4.3",
+    "@types/node": "26.6.12",
+    "@types/sql.js": "1.16.1",
+    "@types/topojson-client": "3.1.5",
+    "esbuild": "0.28.2",
     "playwright-core": "^1.66.1",
     "typescript": "^7.1.2"
   },
-  "private": true
+  "private": true,
+  "dependencies": {
+    "chart.js": "4.6.3",
+    "d3": "7.9.2",
+    "plotly.js-cartesian-dist-min": "4.3.1",
+    "sql.js": "1.17.0",
+    "topojson-client": "3.1.0",
+    "world-atlas": "2.0.2"
+  }
 }

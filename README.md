@@ -18,7 +18,7 @@
 | 이름 | 분야 | 원본 위치 | 플랫폼 | 배포 URL | 상태 |
 |---|---|---|---|---|---|
 | `bi-sql-lab` | Python · MySQL BI 실습 앱 | [`bi-sql-lab/`](bi-sql-lab/) (`bi-sql-lab/app.py`) | Streamlit Cloud | 등록 예정 | 이관 |
-| Northwind Insights | 매출 분석 | [viz/northwind-insights](viz/northwind-insights/) | GitHub Pages | [대시보드](https://artiordex.github.io/web-demos/northwind-insights/) | 공개 |
+| Northwind Insights | 매출·물류 시각화와 SQL 실습 | [viz/northwind-insights](viz/northwind-insights/) | GitHub Pages | [대시보드](https://artiordex.github.io/web-demos/northwind-insights/) | 공개 |
 | WebDemos | 통합 목록 | [docs](docs/) | GitHub Pages | [데모 목록](https://artiordex.github.io/web-demos/) | 공개 |
 | WebDemos | 외부 페이지 | 외부 링크 | Google Sites | [포트폴리오](https://sites.google.com/view/artiordex-webdemos/webdemos) | 공개 |
 

@@ -1,0 +1,516 @@
+/* 파일명 style.css | 경로 viz/northwind-insights/style.css | 목적 반응형 대시보드와 테마 | 작성자 AI전략팀 | 작성일 2026-12-20 | 수정일 2026-12-20 */
+* {
+  box-sizing: border-box;
+}
+:root {
+  --bg: #f2f5f3;
+  --panel: #fff;
+  --ink: #15332e;
+  --sub: #546862;
+  --line: #dfe8e3;
+  --accent: #00745f;
+  --soft: #e7f6ee;
+  --sea: #ecf5f5;
+  --land: #becfca;
+  --width: 214px;
+  color-scheme: light;
+}
+:root.dark {
+  --bg: #101c1c;
+  --panel: #192928;
+  --ink: #eef7f3;
+  --sub: #b1c7bd;
+  --line: #314342;
+  --accent: #70e2bd;
+  --soft: #163f37;
+  --sea: #132325;
+  --land: #3a5957;
+  color-scheme: dark;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font:
+    14px/1.55 system-ui,
+    sans-serif;
+  word-break: keep-all;
+  font-variant-numeric: tabular-nums;
+}
+aside {
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: var(--width);
+  background: #102e2b;
+  color: #d4e4dd;
+  display: flex;
+  flex-direction: column;
+  padding: 24px 14px 14px;
+  overflow: auto;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin: 0 9px 22px;
+  font-size: 19px;
+  letter-spacing: -0.04em;
+  font-weight: 720;
+  line-height: 1.15;
+  color: white;
+}
+small {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  margin-top: 4px;
+  color: #92cab4;
+}
+nav a,
+.return {
+  display: flex;
+  gap: 11px;
+  align-items: center;
+  border-radius: 8px;
+  padding: 8px 13px;
+  font-weight: 540;
+  font-size: 14px;
+}
+nav a:hover,
+.return:hover {
+  background: #21483f;
+  text-decoration: none;
+}
+nav a[aria-current] {
+  background: #24564a;
+  color: #adf8d4;
+  font-weight: 700;
+}
+nav span {
+  display: block;
+  font-size: 11px;
+  color: #99bbb0;
+  padding: 17px 12px 6px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+.return {
+  margin-top: auto;
+  padding-top: 15px;
+  color: #adcdc0;
+}
+main {
+  margin-left: var(--width);
+  padding: 30px clamp(16px, 2.6vw, 48px);
+  max-width: 1720px;
+}
+header,
+#tools,
+.row,
+.cardhead,
+.actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+header,
+.cardhead {
+  justify-content: space-between;
+}
+header {
+  margin-bottom: 22px;
+  gap: 14px;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+h1 {
+  font-size: clamp(24px, 2vw, 32px);
+  letter-spacing: -0.05em;
+}
+h2 {
+  font-size: 17px;
+  letter-spacing: -0.03em;
+}
+h3 {
+  font-size: 15px;
+}
+p,
+footer,
+.hint {
+  color: var(--sub);
+  font-size: 13px;
+}
+footer {
+  margin: 26px 0 12px;
+}
+footer a {
+  text-decoration: underline;
+}
+button,
+select,
+input,
+textarea,
+.action {
+  font: inherit;
+  color: inherit;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  padding: 8px 12px;
+  border-radius: 8px;
+  max-width: 100%;
+  min-width: 0;
+}
+button,
+select,
+.action {
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 550;
+}
+button:hover,
+select:hover,
+.action:hover {
+  border-color: var(--accent);
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+:focus-visible {
+  outline: 3px solid #d49237;
+  outline-offset: 2px;
+}
+.grid,
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.kpis {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-bottom: 18px;
+}
+article,
+.metric {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  min-width: 0;
+  padding: 19px 21px;
+}
+.metric {
+  position: relative;
+  overflow: hidden;
+}
+.metric:first-child {
+  background: #105043;
+  color: #d4ffe9;
+  border-color: transparent;
+}
+.metric b {
+  display: block;
+  font-size: clamp(17px, 1.85vw, 31px);
+  letter-spacing: -0.04em;
+  margin-top: 6px;
+  line-height: 1.25;
+}
+.metric span {
+  font-size: 13px;
+  font-weight: 550;
+}
+.metric em {
+  font-size: 12px;
+  font-style: normal;
+  opacity: 0.82;
+  display: block;
+  margin-top: 6px;
+}
+.cardhead {
+  margin-bottom: 14px;
+}
+.cardhead a,
+.back,
+.accent {
+  color: var(--accent);
+  font-weight: 650;
+  font-size: 13px;
+}
+.cardhead p {
+  margin-top: 2px;
+}
+.chart,
+.plot {
+  position: relative;
+  height: 267px;
+  min-width: 0;
+}
+.detail .chart,
+.detail .plot {
+  height: 390px;
+}
+.full,
+.detail article {
+  grid-column: 1/-1;
+}
+.detail .compact {
+  grid-column: auto;
+}
+.back {
+  display: inline-block;
+  margin: 0 0 15px;
+}
+.actions {
+  margin: 0 0 14px;
+}
+.actions button.active,
+.primary {
+  background: #105043;
+  color: white;
+  border-color: #105043;
+}
+.scroll {
+  overflow: auto;
+  max-height: 420px;
+  margin-top: 12px;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 13px;
+  white-space: nowrap;
+}
+th,
+td {
+  padding: 9px 12px;
+  text-align: right;
+  border-bottom: 1px solid var(--line);
+}
+th:first-child,
+td:first-child {
+  text-align: left;
+}
+th {
+  position: sticky;
+  top: 0;
+  background: var(--bg);
+  color: var(--sub);
+  z-index: 1;
+}
+tbody tr:hover {
+  background: var(--soft);
+}
+details {
+  margin-top: 12px;
+}
+summary {
+  color: var(--accent);
+  cursor: pointer;
+  font-size: 13px;
+}
+.map {
+  background: var(--sea);
+  border-radius: 9px;
+  overflow: hidden;
+}
+.map svg,
+.tree svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.map circle {
+  cursor: pointer;
+  fill: #eb7848;
+  fill-opacity: 0.75;
+  stroke: var(--panel);
+  stroke-width: 1;
+}
+.tree {
+  overflow: auto;
+}
+.tree svg {
+  min-width: 740px;
+}
+.tree text {
+  fill: var(--ink);
+  font: 14px system-ui;
+}
+.tree .count {
+  font-size: 13px;
+  fill: var(--accent);
+}
+.note {
+  padding: 10px 14px;
+  background: var(--soft);
+  color: var(--ink);
+  border-radius: 8px;
+  margin: 10px 0;
+}
+textarea {
+  width: 100%;
+  font: 14px/1.6 monospace;
+  background: var(--bg);
+  margin: 12px 0;
+  resize: vertical;
+}
+#result {
+  margin-top: 14px;
+}
+.error {
+  color: #c45331;
+}
+.dark .error {
+  color: #ffb59d;
+}
+@media (max-width: 1150px) {
+  :root {
+    --width: 180px;
+  }
+  .brand {
+    font-size: 16px;
+  }
+  .grid,
+  .kpis {
+    gap: 12px;
+  }
+  article,
+  .metric {
+    padding: 15px;
+  }
+  nav a {
+    font-size: 13px;
+    padding: 8px;
+  }
+  .metric b {
+    font-size: 1.75vw;
+  }
+}
+@media (max-width: 950px) {
+  :root {
+    --width: 0px;
+  }
+  aside {
+    position: static;
+    width: 100%;
+    padding: 12px 14px 9px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+  }
+  .brand {
+    margin: 0 0 10px;
+  }
+  .brand small {
+    display: inline;
+    margin-left: 8px;
+  }
+  .return {
+    grid-area: 1/2;
+    padding: 6px;
+    margin: 0;
+  }
+  nav {
+    display: flex;
+    grid-column: 1/-1;
+    overflow: auto;
+    gap: 4px;
+  }
+  nav a {
+    white-space: nowrap;
+  }
+  nav span {
+    display: none;
+  }
+  main {
+    padding: 18px;
+  }
+  .metric b {
+    font-size: 2.3vw;
+  }
+}
+@media (max-width: 740px) {
+  .grid,
+  .kpis {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  .kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .metric b {
+    font-size: clamp(16px, 4.5vw, 23px);
+  }
+  .metric {
+    padding: 12px;
+  }
+  .metric em {
+    font-size: 11px;
+  }
+  main {
+    padding: 14px 10px;
+  }
+  .cardhead {
+    gap: 5px;
+  }
+  .chart,
+  .detail .chart,
+  .detail .plot {
+    height: 290px;
+  }
+  #tools {
+    gap: 5px;
+  }
+  button,
+  select,
+  .action {
+    font-size: 12px;
+    padding: 8px;
+  }
+  header {
+    margin-bottom: 14px;
+  }
+  .detail .compact {
+    grid-column: 1;
+  }
+  nav svg {
+    display: none;
+  }
+  h2 {
+    font-size: 16px;
+  }
+}
+article h3 {
+  margin: 20px 0 10px;
+}
+article > .row {
+  margin-top: 12px;
+}
+article[data-view="pies"] .chart {
+  margin-top: 10px;
+}
+@media (max-width: 400px) {
+  #tools {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+  }
+  #tools #theme:only-child {
+    grid-column: 1/-1;
+  }
+}
+/* 화면 회전 직후 차트가 크기를 다시 계산하는 동안 페이지 수평 이동을 방지함 */
+.chart,
+.plot {
+  overflow: clip;
+}

@@ -1,0 +1,59 @@
+<!-- 파일명 index.html | 경로 viz/northwind-insights/index.html | 목적 Northwind 분석 화면 | 작성자 AI전략팀 | 작성일 2026-12-20 | 수정일 2026-12-20 -->
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <title>Northwind Insights</title>
+    <link rel="stylesheet" href="./style.css" />
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body>
+    <aside>
+      <a class="brand" href="#home"
+        ><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">
+          <rect width="36" height="36" rx="10" fill="#85e8bc" />
+          <path
+            d="M8 26V10l10 16V10l10 16V10"
+            fill="none"
+            stroke="#103832"
+            stroke-width="3"
+          /></svg
+        ><span>Northwind<small>INSIGHTS</small></span></a
+      >
+      <nav aria-label="분석 메뉴"></nav>
+      <a class="return" href="../">← WebDemos</a>
+    </aside>
+    <main>
+      <header>
+        <div>
+          <h1>매출 대시보드</h1>
+          <p id="status" role="status">주문 데이터 불러오는 중</p>
+        </div>
+        <div id="tools">
+          <select id="year" aria-label="연도">
+            <option value="all">전체 연도</option>
+          </select>
+          <select id="category" aria-label="상품 분류">
+            <option value="0">전체 분류</option>
+          </select>
+          <button id="reset">초기화</button>
+          <button id="theme" aria-label="다크 모드 전환">다크 모드</button>
+        </div>
+      </header>
+      <div id="content"></div>
+      <footer>
+        Northwind 샘플 · 주문일 기준 · 할인 후 상품 매출(USD) · 배송비 제외<br />
+        <a href="./credits.txt">데이터 및 라이선스</a> ·
+        <a href="./LICENSE.txt">MIT</a> ·
+        <a
+          href="https://github.com/artiordex/web-demos/tree/main/viz/northwind-insights"
+          target="_blank"
+          rel="noopener"
+          >소스 코드</a
+        >
+      </footer>
+    </main>
+  </body>
+</html>
