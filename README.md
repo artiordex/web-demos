@@ -1,145 +1,42 @@
-# Python & MySQL Practice Lab
+<!--
+=============================================================================
+파일명: README.md
+경로: README.md
+목적: 배포형 웹 데모·시각화·Streamlit 앱과 외부 사이트 링크를 통합 관리하는 인덱스임
+작성자: AI전략팀
+작성일: 2026-12-20
+수정일: 2026-12-20
+=============================================================================
+-->
 
-## 프로젝트 목적
+# web-demos
 
-Python 기초 문제 풀이와 MySQL SQL 실습을 하나의 Streamlit 웹 화면에서 관리하는 개인 학습용 프로젝트.
+남에게 링크로 공유하는 **웹 데모 · 데이터 시각화 · Streamlit 앱 · 외부 사이트(Google Sites 등)**를 한곳에서 관리하는 공개 저장소임
 
-## 기술 스택
+## 통합 배포 목록
 
-| 항목 | 내용 |
-|------|------|
-| Python | 3.12 이상 |
-| 패키지 관리 | uv |
-| 프론트엔드 | Streamlit |
-| 데이터 처리 | pandas |
-| DB 드라이버 | mysql-connector-python |
-| 외부 MySQL | Aiven MySQL |
-| 배포 | Render |
-| 버전 관리 | GitHub |
+| 이름 | 분야 | 원본 위치 | 플랫폼 | 배포 URL | 상태 |
+|---|---|---|---|---|---|
+| `bi-sql-lab` | Python · MySQL BI 실습 앱 | [`bi-sql-lab/`](bi-sql-lab/) (`bi-sql-lab/app.py`) | Streamlit Cloud | 등록 예정 | 이관 |
+| (추가 예정) | Google Sites / 외부 페이지 | 외부 링크 | Google Sites | 등록 예정 | 대기 |
 
-## 프로젝트 구조
+## 폴더 구조
 
-```
-python-mysql-lab/
-├─ app.py
-├─ pyproject.toml
-├─ uv.lock
-├─ .env.example
-├─ python_practice/
-│  ├─ condition.py
-│  ├─ basics.py
-│  ├─ datatype.py
-│  ├─ loop.py
-│  └─ function.py
-├─ db/
-│  ├─ connection.py
-│  ├─ query.py
-│  └─ sql_validator.py
-├─ sql/
-│  └─ (select, where, order_by, group_by, having, join, subquery).sql
-└─ .vscode/tasks.json
+```text
+web-demos/
+├── README.md        # 전체 배포 데모 · 외부 링크 통합 표
+├── bi-sql-lab/      # Python & MySQL Practice Lab (기존 bi-data-analyst)
+├── viz/             # 공개 데이터 시각화 · 대시보드 데모
+└── sites/           # 정적 HTML · 랜딩 · 발표용 웹 페이지
 ```
 
-## 사전 준비
+## 운영 규칙
 
-- Python 3.12 이상
-- uv
-- Git
+- 코드 없이 Google Sites · ChatGPT 등으로 만든 공개 링크는 위 **통합 배포 목록** 표에 URL 1줄만 추가함
+- 1달 이상 꾸준히 개선하거나 DB·인증·장기 운영이 필요한 앱은 독립 저장소로 분리해 `side-projects/`로 승격함
+- 가벼운 미완성 실험·시안은 `playground/`에 두고, 비공개 연습 코드는 `practice/`에 둠
+- `.env` · API 키 · 개인정보(PII) · 회사 기밀(L3)은 절대 커밋하지 않음
 
-## uv 설치 (Windows)
+## Streamlit Cloud 경로 주의
 
-```bash
-powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
-```
-
-## 프로젝트 설치
-
-```bash
-uv sync
-```
-
-## 환경변수 설정
-
-`.env.example`을 복사하여 `.env` 파일을 생성한다.
-
-```bash
-copy .env.example .env
-```
-
-`.env` 파일에 Aiven MySQL 연결 정보를 입력한다.
-
-```env
-MYSQL_HOST=your-aiven-host.aivencloud.com
-MYSQL_PORT=3306
-MYSQL_USER=avnadmin
-MYSQL_PASSWORD=your-password
-MYSQL_DATABASE=defaultdb
-APP_PASSWORD=your-app-password
-ALLOW_WRITE_SQL=false
-```
-
-> `.env` 파일은 절대 Git에 커밋하지 않는다.
-
-## 로컬 실행
-
-```bash
-uv run streamlit run app.py
-```
-
-브라우저: http://localhost:8501
-
-## VS Code에서 실행
-
-`Ctrl + Shift + P` → `Tasks: Run Task` → `Streamlit: Run App`
-
-## Aiven MySQL 설정
-
-Aiven Console에서 MySQL 서비스를 생성한 뒤 연결 정보를 `.env`에 입력한다.  
-이 앱은 TLS 연결을 자동으로 활성화한다.
-
-## GitHub 업로드
-
-```bash
-git init
-git add .
-git commit -m "init: Python & MySQL Practice Lab"
-git remote add origin https://github.com/YOUR_USERNAME/python-mysql-lab.git
-git push -u origin main
-```
-
-## Render 배포
-
-**Runtime:** Python
-
-**Build Command:**
-```bash
-pip install uv && uv sync --frozen
-```
-
-**Start Command:**
-```bash
-uv run streamlit run app.py --server.address 0.0.0.0 --server.port $PORT --server.headless true
-```
-
-## Render Environment Variables
-
-| 변수 | 설명 |
-|------|------|
-| `MYSQL_HOST` | Aiven MySQL 호스트 |
-| `MYSQL_PORT` | 포트 |
-| `MYSQL_USER` | 사용자명 |
-| `MYSQL_PASSWORD` | 비밀번호 |
-| `MYSQL_DATABASE` | 데이터베이스명 |
-| `APP_PASSWORD` | 앱 접근 비밀번호 |
-| `ALLOW_WRITE_SQL` | `false` (기본값 권장) |
-
-## 보안 주의사항
-
-- `.env` 파일은 절대 커밋하지 않는다.
-- DB 비밀번호를 코드에 하드코딩하지 않는다.
-- 외부 배포 시 반드시 `APP_PASSWORD`를 설정한다.
-- 외부 배포에서는 `ALLOW_WRITE_SQL=false` 유지를 권장한다.
-
-## Docker
-
-이 프로젝트에서는 Docker를 사용하지 않는다.
+`bi-data-analyst`를 `web-demos/bi-sql-lab/`로 정리했으므로, 기존 Streamlit Cloud 배포 앱을 계속 쓸 경우 **Main file path**를 `bi-sql-lab/app.py`로 변경함
