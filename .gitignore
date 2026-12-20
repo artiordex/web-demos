@@ -18,3 +18,9 @@ wheels/
 
 # macOS
 .DS_Store
+node_modules
+
+.wrangler/
+.dev.vars*
+.env.*
+!.env.example

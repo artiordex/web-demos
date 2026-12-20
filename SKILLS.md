@@ -13,6 +13,6 @@
 
 ## Agent
 
-- Common = ~/projects/SKILLS.md · 작업에 필요한 스킬만 조회
+- Common = 공통 SKILLS.md · 작업에 필요한 스킬만 조회
 - Toolkit = kproject docs Toolkit --find 업무별_도구
 - Project skill = 미작성 · 반복 검증된 배포 점검 절차만 추가

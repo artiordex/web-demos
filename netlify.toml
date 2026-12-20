@@ -1,0 +1,4 @@
+# 파일명 netlify.toml | 경로 netlify.toml | 목적 데모 정적 배포 | 작성자 AI전략팀 | 작성일 2026-12-20 | 수정일 2026-12-20
+[build]
+  command = "npm run build"
+  publish = "docs"

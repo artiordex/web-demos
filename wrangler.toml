@@ -1,0 +1,4 @@
+# 파일명 wrangler.toml | 경로 wrangler.toml | 목적 Cloudflare Pages 설정 | 작성자 AI전략팀 | 작성일 2026-12-20 | 수정일 2026-12-20
+name = "artiordex-webdemos"
+pages_build_output_dir = "./docs"
+compatibility_date = "2026-01-01"

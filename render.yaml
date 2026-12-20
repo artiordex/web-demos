@@ -1,0 +1,8 @@
+# 파일명 render.yaml | 경로 render.yaml | 목적 정적 사이트 배포 | 작성자 AI전략팀 | 작성일 2026-12-20 | 수정일 2026-12-20
+services:
+  - type: web
+    name: artiordex-webdemos
+    runtime: static
+    branch: main
+    buildCommand: npm ci --include=dev && npm run build
+    staticPublishPath: ./docs

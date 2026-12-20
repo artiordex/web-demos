@@ -18,7 +18,9 @@
 | 이름 | 분야 | 원본 위치 | 플랫폼 | 배포 URL | 상태 |
 |---|---|---|---|---|---|
 | `bi-sql-lab` | Python · MySQL BI 실습 앱 | [`bi-sql-lab/`](bi-sql-lab/) (`bi-sql-lab/app.py`) | Streamlit Cloud | 등록 예정 | 이관 |
-| (추가 예정) | Google Sites / 외부 페이지 | 외부 링크 | Google Sites | 등록 예정 | 대기 |
+| Northwind Insights | 매출 분석 | [viz/northwind-insights](viz/northwind-insights/) | GitHub Pages | [대시보드](https://artiordex.github.io/web-demos/northwind-insights/) | 공개 |
+| WebDemos | 통합 목록 | [docs](docs/) | GitHub Pages | [데모 목록](https://artiordex.github.io/web-demos/) | 공개 |
+| WebDemos | 외부 페이지 | 외부 링크 | Google Sites | [포트폴리오](https://sites.google.com/view/artiordex-webdemos/webdemos) | 공개 |
 
 ## 폴더 구조
 
@@ -26,6 +28,7 @@
 web-demos/
 ├── README.md        # 전체 배포 데모 · 외부 링크 통합 표
 ├── bi-sql-lab/      # Python & MySQL Practice Lab (기존 bi-data-analyst)
+├── docs/            # GitHub Pages 정적 배포 파일
 ├── viz/             # 공개 데이터 시각화 · 대시보드 데모
 └── sites/           # 정적 HTML · 랜딩 · 발표용 웹 페이지
 ```
@@ -39,6 +42,6 @@ web-demos/
 
 ## Streamlit Cloud 경로 주의
 
-`bi-data-analyst`를 `web-demos/bi-sql-lab/`로 정리했으므로, 기존 Streamlit Cloud 배포 앱을 계속 쓸 경우 **Main file path**를 `bi-sql-lab/app.py`로 변경함
+`bi-data-analyst`를 `web-demos/bi-sql-lab/`로 정리했으므로, 신규 배포 경로는 `bi-sql-lab/app.py`임 기존 `app.py`는 같은 앱을 실행하는 호환 진입점임
 
 [규칙](AGENTS.md) · [목표](GOAL.md) · [스킬](SKILLS.md) · [로고 원본](assets/brand/web-demos.svg)
