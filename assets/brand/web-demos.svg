@@ -1,0 +1,18 @@
+<!--
+=============================================================================
+파일명: web-demos.svg
+경로: assets/brand/web-demos.svg
+목적: 시각화 막대와 재생 기호로 web-demos의 배포 데모와 차트 전시를 나타냄
+작성자: AI전략팀
+작성일: 2026-12-20
+수정일: 2026-12-20
+=============================================================================
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-labelledby="title">
+  <title id="title">web-demos</title>
+  <rect width="64" height="64" rx="14" fill="#8b1e54"/>
+  <rect x="14" y="35" width="9" height="15" rx="2.5" fill="#fff"/>
+  <rect x="27.5" y="26" width="9" height="24" rx="2.5" fill="#fff"/>
+  <rect x="41" y="16" width="9" height="34" rx="2.5" fill="#fbcfe8"/>
+  <path fill="#67e8f9" d="M14 14 28.5 22 14 30Z"/>
+</svg>

@@ -9,7 +9,7 @@
 =============================================================================
 -->
 
-# web-demos
+# <img src="assets/brand/web-demos.svg" alt="" width="36" height="36"> web-demos
 
 남에게 링크로 공유하는 **웹 데모 · 데이터 시각화 · Streamlit 앱 · 외부 사이트(Google Sites 등)**를 한곳에서 관리하는 공개 저장소임
 
